@@ -27,6 +27,19 @@ global radiation (`W/m²`), temperature (`°C`), and wind (`m/s`). These columns
 are not yet loaded or joined to customer readings. Specify and test that
 integration in a reviewed OpenSpec change before using weather as a predictor.
 
+## Synthetic stand-in workbook
+
+`python -m forecasting.synthetic` generates
+`data/synthetic/load_profiles_synthetic.xlsx` plus a companion manifest from the
+blank template, mirroring both data sheets' metadata, column layout, and exact
+timestamp sequence (including DST duplicates and gaps). Every load and weather
+value is **fabricated** from a fixed seed for obfuscated workflow development.
+
+The values are not measured demand or weather, not forecasts, and not evaluation
+results. Do not use them to select a model, set a forecast horizon, or support a
+business conclusion. `data/` is excluded from Git and the template in
+`data/raw/` is never modified.
+
 ## Decisions that still need evidence
 
 The empty template cannot support model fitting, scores, plots of measured
